@@ -288,6 +288,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // INITIALIZATION AND SESSION RESTORATION
   // ============================================================================
 
+  // Safety fallback: ensure isLoading resolves even if Auth0 SDK takes long or hangs
+  useEffect(() => {
+    const fallbackTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+    return () => clearTimeout(fallbackTimer);
+  }, []);
+
   useEffect(() => {
     if (auth0IsLoading) return; // Wait for Auth0 to finish loading
 

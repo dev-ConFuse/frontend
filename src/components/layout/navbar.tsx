@@ -72,22 +72,18 @@ export function Navbar({ showUserMenu = true, showAuth = true }: { showUserMenu?
                   Sign Out
                 </Button>
               </>
-            ) : (
-              <>
-                {!isLoading && !isAuthenticated ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      window.location.href = '/auth/login'
-                    }}
-                    data-testid="navbar-sign-in"
-                  >
-                    Sign In
-                  </Button>
-                ) : null}
-              </>
-            ))}
+            ) : !isAuthenticated ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  window.location.href = '/auth/login'
+                }}
+                data-testid="navbar-sign-in"
+              >
+                Login/Signup
+              </Button>
+            ) : null)}
         </div>
       </div>
     </header>
