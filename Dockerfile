@@ -62,6 +62,11 @@ COPY --chown=nextjs:nodejs --from=builder /app/.next/standalone ./
 COPY --chown=nextjs:nodejs --from=builder /app/.next/static ./.next/static
 COPY --chown=nextjs:nodejs --from=builder /app/public ./public
 
+# Copy env files for runtime config loading (start.js reads these)
+COPY --chown=nextjs:nodejs .map.env ./
+COPY --chown=nextjs:nodejs .secret.env ./
+COPY --chown=nextjs:nodejs preload-dns.js ./
+
 USER nextjs
 
 EXPOSE 3000
@@ -76,4 +81,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
 # Use dumb-init as PID 1 for proper signal handling
 ENTRYPOINT ["dumb-init", "--"]
 
-CMD ["node", "server.js"]
+CMD ["node", "start.js", "start"]
