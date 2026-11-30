@@ -6,9 +6,17 @@ const dotenv = require('dotenv');
 const mapEnv = dotenv.config({ path: path.resolve(__dirname, '.map.env') }).parsed || {};
 const secretEnv = dotenv.config({ path: path.resolve(__dirname, '.secret.env') }).parsed || {};
 
-// Only pass NEXT_PUBLIC_ variables explicitly to the client bundle
-// .secret.env overrides .map.env (loaded last)
-const combinedEnv = { ...mapEnv, ...secretEnv };
+// Merge process.env (including Docker build args / CI env), .map.env, and .secret.env
+// .secret.env overrides .map.env, and explicit process.env overrides defaults
+const combinedEnv = { ...mapEnv, ...secretEnv, ...process.env };
+
+// Ensure NEXT_PUBLIC_* variables are populated on process.env so compile-time inlining works
+for (const [key, value] of Object.entries(combinedEnv)) {
+  if (value !== undefined && process.env[key] === undefined) {
+    process.env[key] = value;
+  }
+}
+
 const publicEnv = Object.keys(combinedEnv)
   .filter(key => key.startsWith('NEXT_PUBLIC_'))
   .reduce((acc, key) => {
