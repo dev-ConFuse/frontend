@@ -111,7 +111,8 @@ async function main() {
 
     let nextProcess;
     if (mode === 'start') {
-        nextProcess = spawn('node', ['-r', './preload-dns.js', '.next/standalone/server.js'], {
+        // Use next start for production (works with regular server output)
+        nextProcess = spawn('npx', ['next', 'start', '-p', String(port)], {
             stdio: ['inherit', 'pipe', 'pipe'],
             env: { ...mergedEnv, PORT: String(port) },
             shell: true

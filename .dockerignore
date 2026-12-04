@@ -2,10 +2,10 @@
 # (env files are supplied at runtime: .map.env → AKS ConfigMap, .secret.env → Secret)
 .map.env
 .secret.env
-.env.local
 .env
-.env.*
 *.env
+# .env.local is included for local development testing (copied as .map.env in Dockerfile)
+!/.env.local
 .git
 .gitignore
 node_modules

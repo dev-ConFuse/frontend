@@ -57,15 +57,21 @@ RUN apk add --no-cache dumb-init curl
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
-# Copy built application with strict ownership
-COPY --chown=nextjs:nodejs --from=builder /app/.next/standalone ./
-COPY --chown=nextjs:nodejs --from=builder /app/.next/static ./.next/static
+# Copy built application with strict ownership (regular Next.js server output)
+COPY --chown=nextjs:nodejs --from=builder /app/.next ./.next
 COPY --chown=nextjs:nodejs --from=builder /app/public ./public
 
-# Copy env files for runtime config loading (start.js reads these)
-COPY --chown=nextjs:nodejs .map.env ./
-COPY --chown=nextjs:nodejs .secret.env ./
+# Copy all runtime dependencies from deps stage
+COPY --chown=nextjs:nodejs --from=deps /app/node_modules ./node_modules
+
+# Copy custom runtime scripts
+COPY --chown=nextjs:nodejs start.js ./
 COPY --chown=nextjs:nodejs preload-dns.js ./
+
+# For local development/testing: copy .env.local as .map.env
+# Production (AKS/Fargate) will mount .map.env and .secret.env via ConfigMap/Secret
+# Per env-policy: env files are NOT baked into production images.
+COPY --chown=nextjs:nodejs .env.local ./.map.env
 
 USER nextjs
 
