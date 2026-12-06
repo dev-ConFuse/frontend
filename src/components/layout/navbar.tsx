@@ -81,7 +81,7 @@ export function Navbar({ showUserMenu = true, showAuth = true }: { showUserMenu?
                 }}
                 data-testid="navbar-sign-in"
               >
-                Login/Signup
+                Login
               </Button>
             ) : null)}
         </div>

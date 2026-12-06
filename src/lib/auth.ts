@@ -1,7 +1,7 @@
 import NextAuth, { NextAuthOptions, Session } from "next-auth"
 import { JWT } from "next-auth/jwt"
 import Auth0Provider from "next-auth/providers/auth0"
-import { apiClient } from '@/lib/api'
+import { authClient } from '@/lib/api'
 
 type ApiResp = { success?: boolean; data?: Record<string, unknown>; error?: string }
 
@@ -44,21 +44,13 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
   async signIn({ user, account }) {
       // Allow sign in for all OAuth providers
-      if (account?.provider && user.email) {
+      if (account?.provider && user.email && account.access_token) {
         try {
           // Call Rust backend to create or update user with social connection
           try {
-            const resp = await apiClient.post('/api/auth/oauth/callback', {
-              provider: account.provider,
-              provider_user_id: account.providerAccountId,
-              email: user.email,
-              name: user.name,
-              avatar_url: user.image,
-              access_token: account.access_token,
-              refresh_token: account.refresh_token,
-              expires_at: account.expires_at,
-              scope: account.scope,
-            })
+          const resp = await authClient.post('/auth/login', {}, {
+            Authorization: `Bearer ${account.access_token}`,
+          })
             if (succeeded(resp)) {
               const userData = getData<Record<string, unknown>>(resp)
               if (userData && typeof userData['user_id'] === 'string') {
