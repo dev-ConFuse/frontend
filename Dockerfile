@@ -68,10 +68,9 @@ COPY --chown=nextjs:nodejs --from=deps /app/node_modules ./node_modules
 COPY --chown=nextjs:nodejs start.js ./
 COPY --chown=nextjs:nodejs preload-dns.js ./
 
-# For local development/testing: copy .env.local as .map.env
-# Production (AKS/Fargate) will mount .map.env and .secret.env via ConfigMap/Secret
+# Production (AKS/Fargate) mounts .map.env and .secret.env via ConfigMap/Secret at runtime.
 # Per env-policy: env files are NOT baked into production images.
-COPY --chown=nextjs:nodejs .env.local ./.map.env
+# Local development uses .env.local directly via start.js (not copied).
 
 USER nextjs
 
