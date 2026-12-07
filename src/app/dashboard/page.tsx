@@ -322,10 +322,10 @@ export default function Dashboard() {
           <TabsContent value="home" className="m-0 border-none outline-none">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <GraphSetupCard onByodbSelected={() => setActiveTab("byodb")} />
-              <div className="grid lg:grid-cols-2 gap-12 mb-8">
+              <div className="grid lg:grid-cols-2 gap-6 mb-4">
                 <div>
                   <h2 className="text-2xl font-semibold mb-6 text-foreground">Quick Actions</h2>
-                  <div className="grid grid-cols-2 gap-4 mt-7">
+                  <div className="grid grid-cols-2 gap-4 mt-4">
                     {initialLoading ? (
                       Array.from({ length: 6 }).map((_, i) => (
                         <Card key={i} className="animate-pulse bg-card/50 border-border h-32 flex flex-col justify-between p-5">
