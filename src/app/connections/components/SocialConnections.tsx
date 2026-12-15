@@ -269,7 +269,7 @@ export function SocialConnections() {
         // cookie still being alive from login time. Same attributes as
         // AuthProvider.saveSession (SameSite=Lax so it rides the provider's
         // top-level redirect back).
-        document.cookie = `auth_token=${effectiveToken}; path=/; max-age=7200; SameSite=Lax`;
+        document.cookie = `auth_token=${effectiveToken}; path=/; max-age=7200; SameSite=None; Secure`;
         const headers: Record<string, string> = { Authorization: `Bearer ${effectiveToken}` };
 
         let url = `/api/auth/oauth/url?provider=${platform}`;

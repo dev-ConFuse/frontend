@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('auth_session', JSON.stringify(sessionData))
     localStorage.setItem('auth_token', authToken)
     localStorage.setItem('confuse_auth_token', authToken)
-    document.cookie = `auth_token=${authToken}; path=/; max-age=7200; SameSite=Lax`
+    document.cookie = `auth_token=${authToken}; path=/; max-age=7200; SameSite=None; Secure`
 
     setToken(authToken)
     if (userProfile) {
@@ -136,7 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // localStorage); it was only ever written at login, so a restored or
       // long-lived session outlived it and the flow died with
       // "Not authenticated". Same attributes as saveSession.
-      document.cookie = `auth_token=${session.token}; path=/; max-age=7200; SameSite=Lax`
+      document.cookie = `auth_token=${session.token}; path=/; max-age=7200; SameSite=None; Secure`
     }
   }, [])
 
